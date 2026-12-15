@@ -25,7 +25,10 @@ public class BlockLiftedByPlatformEntityRenderer extends MovingBlockEntityRender
 	protected void addNeighborBlocks(BlocksContainer container, BlockLiftedByPlatformEntity entity, TilePos pos) {
 		container.setBlock(pos.x, pos.y - 1, pos.z, BTXBlocks.PLATFORM.id(), 0, null);
 
-		AABBd area = new AABBd(entity.x - 1.25D, entity.y - 0.25D, entity.z - 1.25D, entity.x + 1.25D, entity.y + 0.25D, entity.z + 1.25D);
+		AABBd area = new AABBd(
+			entity.x - 1.25D, entity.y - 0.25D, entity.z - 1.25D,
+			entity.x + 1.25D, entity.y + 0.25D, entity.z + 1.25D
+		);
 
 		for (BlockLiftedByPlatformEntity neighbor : entity.world.getEntitiesWithinAABB(BlockLiftedByPlatformEntity.class, area)) {
 			if (neighbor == entity || neighbor.removed || neighbor.getBlock() == null) {

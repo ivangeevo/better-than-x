@@ -43,7 +43,7 @@ public class BlockLogicCropsHemp extends BlockLogicFlower {
 		);
 	}
 
-	// Grows taller with each stage, like CE's HempCropBlock. Tops are placed fully grown, so they're always full height.
+	// Grows taller with each stage. Tops are placed fully grown, so they're always full height.
 	@Override
 	public @NotNull AABBdc getBoundsFromState(@NotNull WorldSource source, @NotNull TilePosc tilePos) {
 		int growthLevel = Math.min(source.getBlockData(tilePos) & 7, MAX_GROWTH_STATE);
@@ -61,7 +61,7 @@ public class BlockLogicCropsHemp extends BlockLogicFlower {
 		return block == Blocks.FARMLAND_DIRT || block == BTXBlocks.PLANTER_SOIL;
 	}
 
-	// A soil planter never needs water (BTW 2.94)
+	// A soil planter never needs water
 	private static boolean isHydratedSoil(Block<?> block, int data) {
 		return block == BTXBlocks.PLANTER_SOIL || block == Blocks.FARMLAND_DIRT && BlockLogicFarmland.isWet(data);
 	}

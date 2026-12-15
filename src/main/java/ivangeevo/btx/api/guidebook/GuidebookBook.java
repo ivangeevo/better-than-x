@@ -116,9 +116,7 @@ public final class GuidebookBook {
 
 	@ApiStatus.Internal
 	public void initSections() {
-		if (this.built) {
-			return;
-		}
+		if (this.built) return;
 
 		this.built = true;
 

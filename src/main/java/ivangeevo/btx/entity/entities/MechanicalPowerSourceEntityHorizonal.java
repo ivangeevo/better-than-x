@@ -13,7 +13,6 @@ import org.joml.primitives.AABBd;
 import org.joml.primitives.AABBdc;
 
 public abstract class MechanicalPowerSourceEntityHorizonal extends MechanicalPowerSourceEntity {
-
 	public boolean alignedToX;
 
 	public MechanicalPowerSourceEntityHorizonal(@NotNull World world) {

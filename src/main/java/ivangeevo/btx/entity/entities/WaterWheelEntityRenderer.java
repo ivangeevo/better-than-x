@@ -11,7 +11,6 @@ import org.joml.Math;
 import org.joml.Matrix4f;
 
 public class WaterWheelEntityRenderer extends EntityRenderer<WaterWheelEntity> {
-
 	private static final String WHEEL_MODEL = "wheel";
 	private static final String TEXTURE = "/assets/btx/textures/entity/water_wheel.png";
 	private static final String PAINTABLE_TEXTURE = "/assets/btx/textures/entity/water_wheel_paintable.png";

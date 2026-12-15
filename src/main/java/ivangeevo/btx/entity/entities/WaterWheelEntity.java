@@ -17,7 +17,6 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 
 public class WaterWheelEntity extends MechanicalPowerSourceEntityHorizonal{
-
 	public static final float HEIGHT = 4.8F;
 	public static final float WIDTH = 4.8F;
 	public static final float DEPTH = 0.8F;

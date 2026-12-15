@@ -27,9 +27,7 @@ public final class GuidebookSearch {
 
 	/** Whether the stack matches the query's name or {@code #group}. */
 	public static boolean matchesStack(@Nullable ItemStack stack, SearchQuery query) {
-		if (stack == null) {
-			return false;
-		}
+		if (stack == null) return false;
 
 		String term = query.query.getRight();
 
@@ -47,14 +45,10 @@ public final class GuidebookSearch {
 
 	/** Whether any stack the symbol can stand for matches the query. */
 	public static boolean matchesSymbol(@Nullable RecipeSymbol symbol, SearchQuery query) {
-		if (symbol == null) {
-			return false;
-		}
+		if (symbol == null) return false;
 
 		List<ItemStack> stacks = symbol.resolve();
-		if (stacks == null) {
-			return false;
-		}
+		if (stacks == null) return false;
 
 		for (ItemStack stack : stacks) {
 			if (matchesStack(stack, query)) {
@@ -84,6 +78,7 @@ public final class GuidebookSearch {
 					return true;
 				}
 			}
+
 			return false;
 		}
 

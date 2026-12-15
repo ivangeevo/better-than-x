@@ -53,6 +53,7 @@ public class BlockLiftedByPlatformEntity extends Entity {
 		this.blockData = data;
 
 		setPos(pos.x() + 0.5D, pos.y() + 0.5D, pos.z() + 0.5D);
+
 		this.xo = this.x;
 		this.yo = this.y;
 		this.zo = this.z;
@@ -62,7 +63,9 @@ public class BlockLiftedByPlatformEntity extends Entity {
 		this(world);
 		this.blockId = blockId;
 		this.blockData = blockData;
+
 		setPos(x, y, z);
+
 		this.xo = x;
 		this.yo = y;
 		this.zo = z;
@@ -159,20 +162,17 @@ public class BlockLiftedByPlatformEntity extends Entity {
 	}
 
 	public void followPlatform(MovingPlatformEntity platform) {
-		if (this.removed) {
-			return;
-		}
+		if (this.removed) return;
 
 		this.driveTick = this.world.getTotalWorldTime();
 		this.driveStartY = this.y;
 		this.ticksWithoutPlatform = 0;
+
 		setPos(platform.x, platform.y + 1.0D, platform.z);
 	}
 
 	public void convertToBlock(TilePos pos) {
-		if (this.removed) {
-			return;
-		}
+		if (this.removed) return;
 
 		Block<?> block = getBlock();
 

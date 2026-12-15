@@ -161,9 +161,7 @@ public final class LiftUtils {
 	public static void snapClientRider(Entity entity) {
 		MovingLiftEntity lift = CLIENT_RIDERS.get(entity);
 
-		if (lift == null) {
-			return;
-		}
+		if (lift == null) return;
 
 		boolean overLift = entity.bb.maxX > lift.bb.minX && entity.bb.minX < lift.bb.maxX && entity.bb.maxZ > lift.bb.minZ && entity.bb.minZ < lift.bb.maxZ;
 		double offset = lift.bb.maxY + 0.01D - entity.bb.minY;

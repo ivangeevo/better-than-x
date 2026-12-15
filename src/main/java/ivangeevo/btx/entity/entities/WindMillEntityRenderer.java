@@ -11,7 +11,6 @@ import org.joml.Math;
 import org.joml.Matrix4f;
 
 public class WindMillEntityRenderer extends EntityRenderer<WindMillEntity> {
-
 	private static final String[] BLADE_MODELS = {"blade0", "blade90", "blade180", "blade270"};
 	private static final DyeColor[] DYES = DyeColor.values();
 
