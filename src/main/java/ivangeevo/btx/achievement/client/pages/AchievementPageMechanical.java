@@ -1,159 +1,58 @@
 package ivangeevo.btx.achievement.client.pages;
 
-import ivangeevo.btx.block.BTXBlocks;
-import ivangeevo.btx.entity.entities.WindMillEntity;
-import net.minecraft.client.render.texture.stitcher.IconCoordinate;
-import net.minecraft.core.achievement.Achievement;
-import net.minecraft.core.block.Blocks;
+import ivangeevo.btx.api.achievement.Nodes;
+import ivangeevo.btx.api.achievement.ScenePage;
+import ivangeevo.btx.item.BTXItems;
+import net.minecraft.client.gui.achievements.data.AchievementPage;
+import net.minecraft.client.gui.achievements.pages.AchievementPageOverworld;
 import net.minecraft.core.item.ItemStack;
 
-import java.util.Map;
-import java.util.Random;
+import static ivangeevo.btx.achievement.BTXAchievements.*;
 
-public class AchievementPageMechanical extends BTXAchievementPage {
-	private static final int SHAFT_Y = 14;
-	private static final String[] MACHINES = {
-		"btx:block/millstone/millstone_side",
-		"btx:block/hopper/hopper",
-		"btx:block/saw/saw_front",
-		"btx:block/bellows/bellows_front",
-		"btx:block/turntable/turntable",
-		"btx:block/block_dispenser/front"
-	};
-
-	private static final Map<Character, Object> MILL_LEGEND = Map.of(
-		'P', Blocks.PLANKS_OAK,
-		'C', Blocks.COBBLE_STONE,
-		'M', "btx:block/millstone/millstone_side"
-	);
-	private static final String[] MILL_FRONT = {
-		"...P...",
-		"..P P..",
-		".PP PP.",
-		".C   C.",
-		".C   C.",
-		".C M C.",
-		"CCCCCCC"
-	};
-	private static final String[] MILL_BACK = {
-		".......",
-		".......",
-		".......",
-		"..PPP..",
-		"..PPP..",
-		"..PPP..",
-		"......."
-	};
-
-	private int shaftStart;
-	private int millX;
-	private int millY;
-	private int windmillGround;
-	private WindMillEntity windmill;
-
-	public AchievementPageMechanical(String key, ItemStack icon, Achievement root) {
-		super(key, icon, root);
+public class AchievementPageMechanical extends ScenePage {
+	public AchievementPageMechanical() {
+		super("gui.achievements.page.btx.mechanical", new ItemStack(BTXItems.GEAR));
 	}
 
 	@Override
-	protected IconCoordinate tile(Random random, int tileX, int tileY, int jitterX, int jitterY) {
-		if (jitterY >= 35) {
-			return block(Blocks.BEDROCK);
-		}
-
-		if (jitterY <= 3) {
-			return block(Blocks.DIRT);
-		}
-
-		int roll = random.nextInt(100);
-
-		if (jitterY <= 6 && roll < 25) {
-			return block(Blocks.GRAVEL);
-		}
-
-		if (jitterY >= 27) {
-			return roll < 6 ? block(Blocks.ORE_IRON_BASALT) : block(Blocks.BASALT);
-		}
-
-		if (roll < 7) {
-			return block(Blocks.ORE_IRON_STONE);
-		}
-
-		if (roll < 12) {
-			return block(Blocks.ORE_COAL_STONE);
-		}
-
-		return block(Blocks.STONE);
+	protected void nodes(Nodes n) {
+		n.root(GEAR, 0, 0)
+			.add(HEMP_SEEDS, 0, -5)
+			.add(HEMP, 2, -5)
+			.add(MILLSTONE, 2, -3)
+			.add(FLOUR, 4, -1)
+			.add(HEMP_FIBERS, 4, -3)
+			.add(FABRIC, 6, -3)
+			.add(SAIL, 8, -3)
+			.add(WINDMILL, 10, -3)
+			.add(WINDMILL_STORM, 12, -4)
+			.add(WATERWHEEL, 2, 1)
+			.add(HAND_CRANK, 0, 3)
+			.add(CRANK_OVERPOWER, 0, 5)
+			.add(GEARBOX, 4, 1)
+			.add(AXLE_NETWORK, 4, 3)
+			.add(AXLE_SNAP, 4, 5)
+			.add(SAW, 6, 1)
+			.add(SAW_CUT, 8, -1)
+			.add(SAW_BREAK, 8, 1)
+			.add(SAW_HURT, 8, 3)
+			.add(TURNTABLE, 6, 4)
+			.add(TURNTABLE_SPIN, 8, 5)
+			.add(BELLOWS, 6, 6)
+			.add(HOPPER, 10, 1)
+			.add(BLOCK_DISPENSER, 12, 1)
+			.add(DETECTOR_BLOCK, 14, 1)
+			.add(LENS, 16, 1)
+			.add(LIGHT_BULB, 14, 3)
+			.add(BUDDY_BLOCK, 16, 3)
+			.add(ANCHOR, 10, 4)
+			.add(PULLEY, 12, 4)
+			.add(PLATFORM, 12, 6)
+			.add(LIFT, 14, 6);
 	}
 
 	@Override
-	protected void decorate(Canvas canvas, Random random) {
-		int[] heights = surface(canvas, random, -6, -2, tex(GRASS_SIDE));
-
-		IconCoordinate hemp = seeThroughTex("btx:block/hemp/hemp_7");
-
-		for (int x = -8; x <= 3; x++) {
-			if (random.nextInt(3) != 0) {
-				canvas.put(0, hemp, x, height(heights, x) - 1);
-				canvas.put(0, hemp, x, height(heights, x) - 2);
-			}
-		}
-
-		tunnels(canvas, random, 10, 5, 9, 2, 0, 3);
-
-		IconCoordinate planks = block(Blocks.PLANKS_OAK);
-
-		int start = -40 + random.nextInt(6);
-
-		this.shaftStart = start;
-
-		for (int x = start; x <= 80; x++) {
-			for (int y = SHAFT_Y - 2; y <= SHAFT_Y + 1; y++) {
-				canvas.put(0, null, x, y);
-				canvas.put(1, planks, x, y);
-			}
-			int station = x - start;
-			if (station % 12 == 0) {
-				canvas.put(0, tex(MACHINES[(station / 12) % MACHINES.length]), x, SHAFT_Y + 1);
-			}
-		}
-
-		this.millX = 20 + random.nextInt(12);
-		this.millY = placeOnSurface(canvas, heights, this.millX, MILL_LEGEND, MILL_FRONT, MILL_BACK, block(Blocks.COBBLE_STONE));
-		this.windmillGround = height(heights, this.millX - 9);
-	}
-
-	@Override
-	protected void scene(AchievementScene scene) {
-		for (int x = this.shaftStart; x <= 80; x++) {
-			if ((x - this.shaftStart) % 12 == 0) {
-				scene.block(BTXBlocks.GEARBOX, 0, x, SHAFT_Y);
-			} else {
-				scene.block(BTXBlocks.AXLE, 0, x, SHAFT_Y, 0.0F, 90.0F, 0.0F);
-			}
-		}
-
-		scene.block(BTXBlocks.AXLE, 0, this.millX + 3, this.millY + 1, 90.0F, 0.0F, 90.0F);
-		scene.block(BTXBlocks.AXLE, 0, this.millX + 3, this.millY + 2, 90.0F, 0.0F, 90.0F);
-		scene.block(BTXBlocks.GEARBOX, 0, this.millX + 3, this.millY + 3);
-		scene.block(BTXBlocks.AXLE, 0, this.millX + 3, this.millY + 4, 90.0F, 0.0F, 90.0F);
-
-		if (this.windmill == null) {
-			this.windmill = new WindMillEntity(scene.world());
-			this.windmill.alignedToX = false;
-		}
-
-		this.windmill.rotation = scene.seconds() * -2.4F;
-
-		int hubY = this.windmillGround - 8;
-
-		//scene.block(BTXBlocks.AXLE, 0, this.millX - 9, hubY);
-		scene.block(BTXBlocks.AXLE, 0, this.millX + 3, hubY, 0.0F, 90.0F, 0.0F);
-		scene.entity(this.windmill, this.millX + 3, hubY);
-	}
-
-	@Override
-	public int backgroundColor() {
-		return 0x76B6FF;
+	protected AchievementPage vanillaBackground(String key, ItemStack icon) {
+		return new AchievementPageOverworld(key, icon);
 	}
 }

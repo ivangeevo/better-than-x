@@ -37,7 +37,7 @@
   ],
   "client": [
     "achievement.AchievementPagesMixin",
-    "achievement.ScreenAchievementsMixin",
+    "api.achievement.ScreenAchievementsSceneMixin",
     "api.guidebook.GuidebookPageManagerAccessor",
     "api.guidebook.GuidebookPageManagerMixin",
     "api.guidebook.GuidebookSectionsAccessor",
