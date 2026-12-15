@@ -14,11 +14,13 @@ val javaVersion: Provider<Int> = libs.versions.java.map { it.toInt() }
 base.archivesName = modName
 group = modGroup.get()
 version = modVersion
+
 loom {
 	val btaChannel = libs.versions.btaChannel.get()
 	val btaVersion = (if (btaChannel == "nightly") "" else "v") + libs.versions.bta.get()
     customMinecraftMetadata.set("https://downloads.betterthanadventure.net/bta-client/${btaChannel}/$btaVersion/manifest.json")
 }
+
 repositories {
     mavenCentral()
 	ivy("https://piston-data.mojang.com") {
@@ -31,6 +33,7 @@ repositories {
     maven("https://maven.thesignalumproject.net/releases") { name = "SignalumMavenReleases" }
 	maven("https://maven.thesignalumproject.net/nightly") { name = "SignalumMavenNightly" }
 }
+
 dependencies {
     minecraft("::${libs.versions.bta.get()}")
 
@@ -57,6 +60,7 @@ dependencies {
 	localRuntime("org.lwjgl:lwjgl-opengl::$lwjglNatives")
 	localRuntime("org.lwjgl:lwjgl-stb::$lwjglNatives")
 }
+
 java {
 	toolchain {
 		languageVersion = javaVersion.map { JavaLanguageVersion.of(it) }
@@ -66,6 +70,7 @@ java {
 	targetCompatibility = JavaVersion.toVersion(javaVersion.get())
 	withSourcesJar()
 }
+
 val licenseFile = run {
 	val rootLicense = layout.projectDirectory.file("LICENSE")
 	val parentLicense = layout.projectDirectory.file("../LICENSE")
@@ -84,6 +89,7 @@ val licenseFile = run {
 		}
 	}
 }
+
 tasks {
 	withType<JavaCompile>().configureEach {
 		options.encoding = "UTF-8"
@@ -127,6 +133,7 @@ tasks {
 		})
 	}
 }
+
 // Removes all outdated manifest.json dependencies
 configurations.configureEach {
 	exclude(group = "org.lwjgl.lwjgl")
